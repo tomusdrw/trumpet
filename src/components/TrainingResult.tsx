@@ -22,8 +22,8 @@ const TrainingResult: Component<TrainingResultProps> = (props) => {
           <For each={starPositions}>
             {(pos) => (
               <span
-                class="training-result-star"
-                classList={{
+                class={{
+                  "training-result-star": true,
                   "training-result-star-filled": pos <= props.result.stars,
                 }}
               >

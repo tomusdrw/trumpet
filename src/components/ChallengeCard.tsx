@@ -43,7 +43,7 @@ const ChallengeCard: Component<ChallengeCardProps> = (props) => {
             <span
               class="challenge-card-icon"
               role="button"
-              tabIndex={0}
+              tabindex={0}
               aria-label="Edit challenge"
               title="Edit"
               onClick={handleEditClick}
@@ -58,12 +58,13 @@ const ChallengeCard: Component<ChallengeCardProps> = (props) => {
           </Show>
           <Show when={props.onDelete !== undefined}>
             <span
-              class="challenge-card-icon challenge-card-icon-delete"
-              classList={{
+              class={{
+                "challenge-card-icon": true,
+                "challenge-card-icon-delete": true,
                 "challenge-card-icon-confirming": confirmingDelete(),
               }}
               role="button"
-              tabIndex={0}
+              tabindex={0}
               aria-label={
                 confirmingDelete() ? "Confirm delete" : "Delete challenge"
               }
@@ -93,8 +94,10 @@ const ChallengeCard: Component<ChallengeCardProps> = (props) => {
         <For each={starPositions}>
           {(pos) => (
             <span
-              class="challenge-card-star"
-              classList={{ "challenge-card-star-filled": pos <= stars() }}
+              class={{
+                "challenge-card-star": true,
+                "challenge-card-star-filled": pos <= stars(),
+              }}
             >
               {pos <= stars() ? "★" : "☆"}
             </span>
