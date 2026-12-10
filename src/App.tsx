@@ -1,7 +1,7 @@
 import {
   createSignal,
   onCleanup,
-  onMount,
+  onSettled,
   Show,
   type Component,
 } from "solid-js";
@@ -134,18 +134,20 @@ const App: Component = () => {
     }
   };
 
-  onMount(async () => {
-    try {
-      const status = await navigator.permissions.query({
-        name: "microphone" as PermissionName,
-      });
-      if (status.state === "granted") {
-        await startListening();
+  onSettled(() => {
+    void (async () => {
+      try {
+        const status = await navigator.permissions.query({
+          name: "microphone" as PermissionName,
+        });
+        if (status.state === "granted") {
+          await startListening();
+        }
+      } catch {
+        /* permissions API not supported, show start button */
       }
-    } catch {
-      /* permissions API not supported, show start button */
-    }
-    setLoading(false);
+      setLoading(false);
+    })();
   });
 
   onCleanup(() => {

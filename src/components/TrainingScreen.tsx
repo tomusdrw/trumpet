@@ -122,24 +122,27 @@ const TrainingScreen: Component<TrainingScreenProps> = (props) => {
   };
 
   // Feed committed events into the active engine and finish the run when done.
-  createEffect(() => {
-    const v = view();
-    if (v.kind !== "active") return;
-    v.engine.onCommitted(props.committed);
-    setProgress(v.engine.getProgress());
-    if (v.engine.isDone()) {
-      const p = v.engine.getProgress();
-      const result = computeScore(p);
-      const isNewBest = recordRun(v.challenge.id, result.score, result.stars);
-      setView({
-        kind: "result",
-        challenge: v.challenge,
-        result,
-        isNewBest,
-        mistakes: p.mistakes,
-      });
-    }
-  });
+  createEffect(
+    () => [view(), props.committed],
+    () => {
+      const v = view();
+      if (v.kind !== "active") return;
+      v.engine.onCommitted(props.committed);
+      setProgress(v.engine.getProgress());
+      if (v.engine.isDone()) {
+        const p = v.engine.getProgress();
+        const result = computeScore(p);
+        const isNewBest = recordRun(v.challenge.id, result.score, result.stars);
+        setView({
+          kind: "result",
+          challenge: v.challenge,
+          result,
+          isNewBest,
+          mistakes: p.mistakes,
+        });
+      }
+    },
+  );
 
   // Sort custom challenges within the Custom bucket by group, then newest first.
   const customsSorted = createMemo(() => {
